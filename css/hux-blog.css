@@ -55,7 +55,7 @@
   display: block;
   overflow-y: auto;
   overflow-x: hidden;
-  max-height: calc(100vh - 60px);
+  max-height: calc(100vh - 80px);
   padding-bottom: 40px;
   width: 195px;
   scrollbar-width: none; /* Firefox */
@@ -66,7 +66,7 @@
 }
 .side-catalog.fixed {
   position: fixed;
-  top: -21px;
+  top: 80px;
 }
 .side-catalog.fold .catalog-toggle::before {
   content: "+";
@@ -81,6 +81,7 @@
   bottom: 1px;
 }
 .side-catalog .catalog-body {
+  margin-top: 0;
   position: relative;
   list-style: none;
   height: auto;
@@ -257,8 +258,21 @@ pre code {
 .post-container h6 {
   margin: 30px 0 10px;
 }
+.post-container h1 {
+  font-size: 30px;
+}
+.post-container h2 {
+  font-size: 24px;
+}
+.post-container h3 {
+  font-size: 20px;
+}
+.post-container h4,
+.post-container h5,
+.post-container h6 {
+  font-size: 16px;
+}
 .post-container h5 {
-  font-size: 19px;
   font-weight: 600;
   color: gray;
 }
@@ -266,7 +280,6 @@ pre code {
   margin-top: 5px;
 }
 .post-container h6 {
-  font-size: 16px;
   font-weight: 600;
   color: gray;
 }
@@ -361,7 +374,7 @@ pre code {
 		 */
   }
   #huxblog_navbar a {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 28px;
   }
   #huxblog_navbar .navbar-collapse {
@@ -419,8 +432,8 @@ pre code {
   color: #0085a1;
 }
 .navbar-custom .nav li a {
-  text-transform: uppercase;
-  font-size: 12px;
+  text-transform: none;
+  font-size: 14px;
   line-height: 20px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -462,6 +475,9 @@ pre code {
     background: none;
   }
 }
+.navbar-custom #huxblog_navbar .nav li a[aria-current="page"] {
+  color: #0085a1;
+}
 /* REMOVED - .intro-header styles no longer needed (hero header removed) */
 
 /* Post meta header styles (replaces hero header for posts) */
@@ -471,7 +487,7 @@ pre code {
   margin-bottom: 30px;
 }
 .post-meta-header h1 {
-  font-size: 36px;
+  font-size: 30px;
   margin-top: 0;
   margin-bottom: 10px;
   color: #333;
@@ -506,7 +522,7 @@ pre code {
   color: white;
 }
 @media only screen and (min-width: 768px) {
-  .post-meta-header h1 { font-size: 42px; }
+  .post-meta-header h1 { font-size: 36px; }
   .post-meta-header .subheading { font-size: 22px; }
 }
 .post-preview > a {
@@ -693,7 +709,7 @@ form .row:first-child .floating-label-form-group {
      */
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "STHeiti", "Microsoft YaHei", "Microsoft JhengHei", "Source Han Sans SC", "Noto Sans CJK SC", "Source Han Sans CN", "Noto Sans SC", "Source Han Sans TC", "Noto Sans CJK TC", "WenQuanYi Micro Hei", SimSun, sans-serif;
   line-height: 1.7;
-  text-transform: uppercase;
+  text-transform: none;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;

@@ -41,19 +41,34 @@ $(document).ready(function() {
     $('iframe[src*="vimeo.com"]').addClass('embed-responsive-item');
 });
 
-// Side catalog positioning (navbar is always fixed, no scroll transition needed)
+// Align the catalog with the title, then keep it below the fixed navbar.
 jQuery(document).ready(function($) {
-    var MQL = 1170;
-    if ($(window).width() > MQL) {
-        $(window).on('scroll', function() {
-            var currentTop = $(window).scrollTop(),
-                $catalog = $('.side-catalog');
-            $catalog.show();
-            if (currentTop > 100) {
-                $catalog.addClass('fixed');
-            } else {
-                $catalog.removeClass('fixed');
-            }
-        });
+    var $catalog = $('.side-catalog');
+    var $container = $('.catalog-container');
+    var $title = $('.post-meta-header h1');
+    if (!$catalog.length || !$title.length) return;
+
+    var catalogTop = 0;
+    var fixedTop = 80;
+
+    function positionCatalog() {
+        $catalog.toggleClass('fixed', $(window).scrollTop() > catalogTop - fixedTop);
     }
+
+    function alignCatalog() {
+        if ($(window).width() <= 1200) {
+            $catalog.removeClass('fixed');
+            $container.css('padding-top', '');
+            return;
+        }
+        catalogTop = $title.offset().top;
+        $container.css('padding-top', Math.max(0, catalogTop - $container.offset().top));
+        positionCatalog();
+    }
+
+    $(window).on('scroll', function() {
+        if ($(window).width() > 1200) positionCatalog();
+    });
+    $(window).on('load resize', alignCatalog);
+    alignCatalog();
 });

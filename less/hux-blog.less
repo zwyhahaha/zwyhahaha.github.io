@@ -140,8 +140,11 @@ pre code{
 	h6 {
 		margin: 30px 0 10px;
 	}
+	h1 { font-size: 30px; }
+	h2 { font-size: 24px; }
+	h3 { font-size: 20px; }
+	h4, h5, h6 { font-size: 16px; }
 	h5{
-		font-size: 19px;
 		font-weight: 600;
 		color:gray;
 		& + p{
@@ -149,7 +152,6 @@ pre code{
 		}
 	}
 	h6{
-		font-size: 16px;
 		font-weight: 600;
 		color: gray;
 		& + p{
@@ -236,7 +238,7 @@ pre code{
 		-webkit-transform-origin: top right;
 		-webkit-transition: all 200ms cubic-bezier(0.47, 0, 0.4, 0.99) 0ms;
 		a {
-			font-size: 13px;
+			font-size: 14px;
 			line-height: 28px;
 		}
 		.navbar-collapse{	// the navbar do height-transition
@@ -300,8 +302,8 @@ pre code{
 	.nav {
 		li {
 			a {
-				text-transform: uppercase;
-				font-size: 12px;
+				text-transform: none;
+				font-size: 14px;
 				line-height: 20px;
 				font-weight: 800;
 				letter-spacing: 1px;
@@ -394,7 +396,18 @@ pre code{
 	}
 }
 
+.navbar-custom #huxblog_navbar .nav li a[aria-current="page"] {
+	color: @brand-primary;
+}
+
 // Header
+
+.post-meta-header h1 {
+	font-size: 30px;
+	@media only screen and (min-width: 768px) {
+		font-size: 36px;
+	}
+}
 
 .intro-header {
 	background: no-repeat center center;
@@ -691,7 +704,7 @@ form .row:first-child .floating-label-form-group {
 		> a,
 		> span {
 			.sans-serif;
-			text-transform: uppercase;
+			text-transform: none;
 			font-size: 13px;
 			font-weight: 800;
 			letter-spacing: 1px;
@@ -1023,6 +1036,3 @@ img::-moz-selection {
 .page-fullscreen footer .copyright a:hover{
 	color: #ddd;
 }
-
-
-

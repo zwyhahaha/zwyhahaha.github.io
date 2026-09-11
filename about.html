@@ -5,16 +5,20 @@ description:
 header-img: "img/home2.jpg"
 ---
 
+<style>
+    .about-content a,
+    .about-content a:visited,
+    .about-content a:hover,
+    .about-content a:focus {
+        color: #008080;
+        text-decoration: none;
+    }
+</style>
 
-<p>I am Wanyu Zhang, a first-year PhD student at Stanford MS&amp;E. Previously, I obtained my bachelor's degree at Shanghai University of Finance and Economics in 2025, where I was fortunate to work with Prof. Yinyu Ye, Prof.Dongdong Ge, and Prof. Huikang Liu.</p>
+<div class="about-content">
+<p>I am Wanyu Zhang, a second-year PhD student at Stanford MS&amp;E working with Prof. Madeleine Udell. Previously, I obtained my bachelor's degree at Shanghai University of Finance and Economics in 2025, where I was fortunate to work with Prof. Yinyu Ye, Prof.Dongdong Ge, and Prof. Huikang Liu.</p>
 
-<p>My research interest lies in <strong>optimization</strong>. Below are the research topics I have worked on:</p>
-
-<ul>
-    <li>Preconditioned operator splitting methods.</li>
-    <li>Preconditioned stochastic gradient methods.</li>
-    <li>First-order methods for large-scale quadratic programming.</li>
-</ul>
+<p>My research interest lies in <strong>large-scale optimization</strong>, especially accelerating optimization algorithms with online learning and machine learning methods.</p>
 
 <h3>Publications</h3>
 
@@ -30,3 +34,28 @@ header-img: "img/home2.jpg"
         <em>INFORMS Journal on Computing</em>, 2025.
     </li>
 </ol>
+
+<h3>Preprints</h3>
+
+<p>The following work leverages online learning methods to accelerate operator splitting methods (FBS, DRS, ADMM, PDHG) and stochastic gradient methods.</p>
+
+<ol>
+    <li style="margin-bottom: 16px;">
+        <a href="https://arxiv.org/abs/2609.10732" target="_blank"><strong>Operator Splitting Methods with Online Scaling</strong></a><br>
+        <strong>Wanyu Zhang</strong>, Wenzhi Gao, Madeleine Udell<br>
+        <em>arXiv preprint</em>, 2026.<br>
+        <span style="color: #777;">The discussion when the envelope is nonsmooth is in the <a href="{% post_url 2026-09-10-online-scaling-without-a-smooth-envelope %}">blog post</a>.</span>
+    </li>
+    <li style="margin-bottom: 16px;">
+        <a href="https://arxiv.org/abs/2609.11751" target="_blank"><strong>Stochastic Gradient Methods with Online Scaling</strong></a><br>
+        <strong>Wanyu Zhang</strong>, Wenzhi Gao, Yinyu Ye, Madeleine Udell<br>
+        <em>arXiv preprint</em>, 2026.
+    </li>
+    <li style="margin-bottom: 16px;">
+        <a href="https://arxiv.org/abs/2506.17650" target="_blank"><strong>Enhanced PDHG for Linear Programming with Online Preconditioning</strong></a><br>
+        Haihao Lu, <strong>Wanyu Zhang</strong><br>
+        <em>arXiv preprint</em>, 2025.<br>
+        <span style="color: #777;">This work is empirical and the <a href="{% post_url 2026-09-10-online-scaling-without-a-smooth-envelope %}">blog post</a> provides a theoretical explanation on how and why online scaling works for PDHG on LP.</span>
+    </li>
+</ol>
+</div>
