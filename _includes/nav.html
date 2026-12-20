@@ -17,9 +17,12 @@
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
                     <li>
-                        <a href="{{ site.baseurl }}/"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Blogs</a>
+                        <a href="{{ site.baseurl }}/"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>About</a>
                     </li>
-                    {% for nav_page in site.pages %}{% if nav_page.title %}
+                    <li>
+                        <a href="{{ site.baseurl }}/blogs/"{% if page.url == '/blogs/' %} aria-current="page"{% endif %}>Blogs</a>
+                    </li>
+                    {% for nav_page in site.pages %}{% if nav_page.title and nav_page.url != '/' %}
                     <li>
                         <a href="{{ nav_page.url | prepend: site.baseurl }}"{% if page.url == nav_page.url %} aria-current="page"{% endif %}>{{ nav_page.title | capitalize }}</a>
                     </li>

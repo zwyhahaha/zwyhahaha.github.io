@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML" type="text/javascript"></script>
+        <script type="text/x-mathjax-config">
+            MathJax.Hub.Config({
+                tex2jax: {
+                skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+                inlineMath: [['$','$']]
+                }
+            });
+        </script>
+    </head>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="keywords"  content="Blog">
+    <meta name="theme-color" content="#000000">
+    
+    <title>Wanyu Zhang</title>
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/pwa/manifest.json">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <!-- Safari Webpage Icon    by-BY -->
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="http://localhost:4000/blogs/">
+
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/hux-blog.css">
+
+    <!-- Pygments Github CSS -->
+    <link rel="stylesheet" href="/css/syntax.css">
+
+    <!-- Custom Fonts -->
+    <!-- <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
+    <!-- Hux change font-awesome CDN to qiniu -->
+    <link href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+    <!-- Hux Delete, sad but pending in China
+    <link href='http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/
+    css'>
+    -->
+
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- ga & ba script hoook -->
+    <script></script>
+</head>
+
+
+<!-- hack iOS CSS :active style -->
+<body ontouchstart="">
+
+    <!-- Navigation -->
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">Over the Rainbow</a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/">About</a>
+                    </li>
+                    <li>
+                        <a href="/blogs/" aria-current="page">Blogs</a>
+                    </li>
+                    
+                    <li>
+                        <a href="/tags/">Tags</a>
+                    </li>
+                    
+                    <li>
+                        <a href="/travel/">Travel</a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+        <!-- /.navbar-collapse -->
+    </div>
+    <!-- /.container -->
+</nav>
+<script>
+    // Drop Bootstarp low-performance Navbar
+    // Use customize navbar with high-quality material design animation
+    // in high-perf jank-free CSS3 implementation
+    var $body   = document.body;
+    var $toggle = document.querySelector('.navbar-toggle');
+    var $navbar = document.querySelector('#huxblog_navbar');
+    var $collapse = document.querySelector('.navbar-collapse');
+
+    var __HuxNav__ = {
+        close: function(){
+            $navbar.className = " ";
+            // wait until animation end.
+            setTimeout(function(){
+                // prevent frequently toggle
+                if($navbar.className.indexOf('in') < 0) {
+                    $collapse.style.height = "0px"
+                }
+            },400)
+        },
+        open: function(){
+            $collapse.style.height = "auto"
+            $navbar.className += " in";
+        }
+    }
+
+    // Bind Event
+    $toggle.addEventListener('click', function(e){
+        if ($navbar.className.indexOf('in') > 0) {
+            __HuxNav__.close()
+        }else{
+            __HuxNav__.open()
+        }
+    })
+
+    /**
+     * Since Fastclick is used to delegate 'touchstart' globally
+     * to hack 300ms delay in iOS by performing a fake 'click',
+     * Using 'e.stopPropagation' to stop 'touchstart' event from 
+     * $toggle/$collapse will break global delegation.
+     * 
+     * Instead, we use a 'e.target' filter to prevent handler
+     * added to document close HuxNav.  
+     *
+     * Also, we use 'click' instead of 'touchstart' as compromise
+     */
+    document.addEventListener('click', function(e){
+        if(e.target == $toggle) return;
+        if(e.target.className == 'icon-bar') return;
+        __HuxNav__.close();
+    })
+</script>
+
+
+    <!-- Main Content -->
+<div class="container">
+	<div class="row">
+        
+<!-- NO SIDEBAR (Home page) -->
+    <!-- PostList Container -->
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 postlist-container">
+                <h1 style="margin-top: 30px;">Blogs</h1>
+                
+  
+<div class="post-preview">
+    <a href="/2026/09/10/online-scaling-without-a-smooth-envelope/">
+        <h2 class="post-title">
+            Online Scaling for Operator Splitting without a Smooth Envelope
+        </h2>
+        
+        <div class="post-content-preview">
+            OSGM uses online learning to choose preconditioners for gradient methods. Our recent work, Operator Splitting Methods with Online Scaling (OSOP), extends this idea to operator splitting methods. Th...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on September 10, 2026
+    </p>
+</div>
+<hr>
+  
+
+  
+
+  
+<div class="post-preview">
+    <a href="/2026/06/10/envelope-function-for-extended-drs/">
+        <h2 class="post-title">
+            Envelope Function for Extended DRS
+        </h2>
+        
+        <div class="post-content-preview">
+            Operator splitting methods, like forward backward splitting (FBS) and Douglas-Rachford splitting (DRS), can be viewed as gradient descent on the envelope function. This point of view is useful beca...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on June 10, 2026
+    </p>
+</div>
+<hr>
+  
+
+  
+
+  
+
+  
+<div class="post-preview">
+    <a href="/2026/02/07/PIT/">
+        <h2 class="post-title">
+            Polynomial Identity Testing and Schwartz-Zippel Lemma
+        </h2>
+        
+        <div class="post-content-preview">
+            Given two polynomials $f$ and $g$, like $x_1^2 - x_2^2$ and $(x_1 + x_2)(x_1 - x_2)$, how do we determine whether they are equal? This problem is known as Polynomial Identity Testing (PIT), which i...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on February 7, 2026
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2026/02/06/Asymptotic-Memoryless/">
+        <h2 class="post-title">
+            Asymptotic Memoryless of Markov Chains
+        </h2>
+        
+        <div class="post-content-preview">
+            This is the first post in a series of notes taken from the Stochastic Systems class (MS&amp;E 321) taught by Professor Peter Glynn. This series will be updated as the course progresses.
+
+A fundamen...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on February 6, 2026
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2026/02/05/From-DRS-to-ADMM/">
+        <h2 class="post-title">
+            A Step-by-step Derivation of ADMM from DRS
+        </h2>
+        
+        <div class="post-content-preview">
+            In this note, we present a step-by-step derivation of the Alternating Direction Method of Multipliers (ADMM) from Douglas-Rachford Splitting (DRS). This derivation is adapted from the book below an...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on February 5, 2026
+    </p>
+</div>
+<hr>
+  
+
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/09/06/AutoLyap/">
+        <h2 class="post-title">
+            Generating Lyapunov Functions for Gradient Descent by SDP
+        </h2>
+        
+        <div class="post-content-preview">
+            This blog is the reading note of the following paper:
+
+
+  [1] Taylor, Adrien, Bryan Van Scoy, and Laurent Lessard. ‘‘Lyapunov functions for first-order methods: Tight automated convergence guarante...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on September 6, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/07/07/FirstTalk/">
+        <h2 class="post-title">
+            Reflections from My First Academic Talk
+        </h2>
+        
+        <div class="post-content-preview">
+            I just gave my first academic talk at a conference at SJTU IIC yesterday. I presented an ongoing project, and I had hesitated for a long time about whether to give a talk on an “incomplete” work. I...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on July 7, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/06/22/Resource/">
+        <h2 class="post-title">
+            Helpful Resources in Grad School
+        </h2>
+        
+        <div class="post-content-preview">
+            I’ve benefited greatly from reading advice posts—especially during my graduate school application. In this post, I’ve collected some of the most helpful resources I’ve come across, covering both gr...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on June 22, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/05/23/ServerEnv/">
+        <h2 class="post-title">
+            Routines for Setting Up a New Server
+        </h2>
+        
+        <div class="post-content-preview">
+            Lately, I’ve been running deep learning experiments across different computing clusters. Every time I switch to a new server, I have to go through a series of setup steps to get my environment read...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on May 23, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/05/19/IPLB/">
+        <h2 class="post-title">
+            Optimizing EPLB by Integer (Conic) Linear Programming
+        </h2>
+        
+        <div class="post-content-preview">
+            In the last post, I reviewed the code of EPLB (Expert Parallelism Load Balancer). As a quick recap, EPLB is a toolbox for expert load balancing in the MoE architecture, it outputs the expert replic...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on May 19, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/05/17/EPLB/">
+        <h2 class="post-title">
+            Code Review | Expert Parallelism Load Balancer
+        </h2>
+        
+        <div class="post-content-preview">
+            DeepSeek recently released a simple yet effective toolbox for load balancing in Mixture of Experts (MoE) architectures. The EPLB toolbox consists of only one Python file and has already received 1....
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on May 17, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/05/01/TeX/">
+        <h2 class="post-title">
+            Writing LaTeX Locally on macOS
+        </h2>
+        
+        <div class="post-content-preview">
+            Previously, I used Overleaf to write .tex files. It’s convenient, beginner-friendly, and great for collaboration. However, it only works online, which means you can’t draft your paper on a flight (...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on May 1, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/04/10/SGD/">
+        <h2 class="post-title">
+            High Probability Analysis for SGD
+        </h2>
+        
+        <h3 class="post-subtitle">
+            Beyond Bounded Domain and Bounded Gradients
+        </h3>
+        
+        <div class="post-content-preview">
+            Long time no see! This one is the longest post I have written so far—so grab a drink, it will take a little time to read! For better readability, you can refer to the pdf version.
+
+I am learning ho...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on April 10, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/03/04/contraction/">
+        <h2 class="post-title">
+            Proof of the Contraction Properties of PDHG
+        </h2>
+        
+        <div class="post-content-preview">
+            In this blog, we introduce how to simply derive the nonexpansiveness and contraction properties of primal-dual hybrid gradient method (PDHG) iteration through the language of operator theory.
+
+In [...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on March 4, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2025/02/25/What-is-Good-Research/">
+        <h2 class="post-title">
+            What is Good Research? A Catalog of Professional Views
+        </h2>
+        
+        <div class="post-content-preview">
+            I’ve been quite busy with PhD interviews recently, and I’ve found the experience to be very rewarding. I see interviews as a great opportunity to engage in meaningful conversations with experts. Du...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on February 25, 2025
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2024/11/06/TeXmacs-Tips/">
+        <h2 class="post-title">
+            TeXmacs Tips
+        </h2>
+        
+        <h3 class="post-subtitle">
+            Efficient Math Typing, Crash Fixes, and More
+        </h3>
+        
+        <div class="post-content-preview">
+            About TeXmacs
+
+TeXmacs is my favorite text editor, especially useful for those who frequently need to type mathematical formulas. I highly recommend giving it a try!
+
+In case you need help getting ...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on November 6, 2024
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2024/11/05/Performance-Estimation-Problems-II/">
+        <h2 class="post-title">
+            Performance Estimation Problems II
+        </h2>
+        
+        <h3 class="post-subtitle">
+            Convergence Proofs and Stepsize Optimization
+        </h3>
+        
+        <div class="post-content-preview">
+            This is the second post in a series on Performance Estimation Problems (PEP). In this post, I’ll introduce applications of the PEP framework, particularly in convergence proofs and stepsize optimiz...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on November 5, 2024
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2024/11/01/Performance-Estimation-Problems-I/">
+        <h2 class="post-title">
+            Performance Estimation Problems I
+        </h2>
+        
+        <h3 class="post-subtitle">
+            Methodology Review
+        </h3>
+        
+        <div class="post-content-preview">
+            This is the first post in a new series on Performance Estimation Problems (PEP). I’ve divided the series into two parts: the first introduces the PEP framework, and the second covers applications o...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on November 1, 2024
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2024/09/04/Polynomial-Optimization-II/">
+        <h2 class="post-title">
+            Polynomial Optimization II
+        </h2>
+        
+        <h3 class="post-subtitle">
+            Multivariant problems
+        </h3>
+        
+        <div class="post-content-preview">
+            This note is taken from the summer course, in which Prof.Cédric Josz makes everything clear and intuitive! This blog is about multivariate polynomial optimization, including both unconstrained and ...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on September 4, 2024
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2024/08/14/Polynomial-Optimization-I/">
+        <h2 class="post-title">
+            Polynomial Optimization I
+        </h2>
+        
+        <h3 class="post-subtitle">
+            Univariant unconstrained problems
+        </h3>
+        
+        <div class="post-content-preview">
+            This note is taken from the summer course, in which Prof.Cédric Josz makes everything clear and intuitive! This blog is about univariate unconstrained polynomial optimization, and the multivariate ...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on August 14, 2024
+    </p>
+</div>
+<hr>
+  
+
+  
+<div class="post-preview">
+    <a href="/2024/08/02/Equivalence-of-PDHG-and-DRS/">
+        <h2 class="post-title">
+            Equivalence of PDHG and DRS
+        </h2>
+        
+        <div class="post-content-preview">
+            It is common to hear that Primal-Dual Hybrid Gradient (PDHG) and Douglas-Rachford Splitting (DRS) are equivalent, and this blog is about why. I read Daniel and Vandenberghe’s paper [1] and organize...
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by Wanyu Zhang on August 2, 2024
+    </p>
+</div>
+<hr>
+  
+
+
+            </div>
+        
+	</div>
+</div>
+
+
+    <!-- jQuery -->
+<script src="/js/jquery.min.js "></script>
+
+<!-- Bootstrap Core JavaScript -->
+<script src="/js/bootstrap.min.js "></script>
+
+<!-- Custom Theme JavaScript -->
+<script src="/js/hux-blog.js "></script>
+
+<!-- Service Worker -->
+
+<script type="text/javascript">
+    if(navigator.serviceWorker){
+        // For security reasons, a service worker can only control the pages that are in the same directory level or below it. That's why we put sw.js at ROOT level.
+        navigator.serviceWorker
+            .register('/sw.js')
+            .then((registration) => {console.log('Service Worker Registered. ', registration)})
+            .catch((error) => {console.log('ServiceWorker registration failed: ', error)})
+    }
+</script>
+
+
+
+<!-- async load function -->
+<script>
+    function async(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+
+<!-- 
+     Because of the native support for backtick-style fenced code blocks 
+     right within the Markdown is landed in Github Pages, 
+     From V1.6, There is no need for Highlight.js, 
+     so Huxblog drops it officially.
+
+     - https://github.com/blog/2100-github-pages-now-faster-and-simpler-with-jekyll-3-0  
+     - https://help.github.com/articles/creating-and-highlighting-code-blocks/ 
+     - https://github.com/jneen/rouge/wiki/list-of-supported-languages-and-lexers   
+-->
+<!--
+    <script>
+        async("http://cdn.bootcss.com/highlight.js/8.6/highlight.min.js", function(){
+            hljs.initHighlightingOnLoad();
+        })
+    </script>
+    <link href="http://cdn.bootcss.com/highlight.js/8.6/styles/github.min.css" rel="stylesheet">
+-->
+
+
+<!-- jquery.tagcloud.js -->
+<script>
+    // only load tagcloud.js in tag.html
+    if($('#tag_cloud').length !== 0){
+        async('/js/jquery.tagcloud.js',function(){
+            $.fn.tagcloud.defaults = {
+                //size: {start: 1, end: 1, unit: 'em'},
+                color: {start: '#bbbbee', end: '#0085a1'},
+            };
+            $('#tag_cloud a').tagcloud();
+        })
+    }
+</script>
+
+<!--fastClick.js -->
+<script>
+    async("//cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.min.js", function(){
+        var $nav = document.querySelector("nav");
+        if($nav) FastClick.attach($nav);
+    })
+</script>
+
+
+<!-- Google Analytics -->
+
+
+
+<!-- Baidu Tongji -->
+
+
+
+
+<!-- Side Catalog -->
+
+
+
+
+<!-- Image to hack wechat -->
+<img src="/img/apple-touch-icon.png" width="0" height="0" />
+<!-- Migrate from head to bottom, no longer block render and still work -->
+
+</body>
+
+</html>

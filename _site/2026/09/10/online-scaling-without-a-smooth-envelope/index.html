@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML" type="text/javascript"></script>
+        <script type="text/x-mathjax-config">
+            MathJax.Hub.Config({
+                tex2jax: {
+                skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+                inlineMath: [['$','$']]
+                }
+            });
+        </script>
+    </head>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="keywords"  content="Blog">
+    <meta name="theme-color" content="#000000">
+    
+    <title>Online Scaling for Operator Splitting without a Smooth Envelope - Wanyu Zhang</title>
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/pwa/manifest.json">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <!-- Safari Webpage Icon    by-BY -->
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="http://localhost:4000/2026/09/10/online-scaling-without-a-smooth-envelope/">
+
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/hux-blog.css">
+
+    <!-- Pygments Github CSS -->
+    <link rel="stylesheet" href="/css/syntax.css">
+
+    <!-- Custom Fonts -->
+    <!-- <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
+    <!-- Hux change font-awesome CDN to qiniu -->
+    <link href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+    <!-- Hux Delete, sad but pending in China
+    <link href='http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/
+    css'>
+    -->
+
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- ga & ba script hoook -->
+    <script></script>
+</head>
+
+
+<!-- hack iOS CSS :active style -->
+<body ontouchstart="">
+
+    <!-- Navigation -->
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">Over the Rainbow</a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/">About</a>
+                    </li>
+                    <li>
+                        <a href="/blogs/">Blogs</a>
+                    </li>
+                    
+                    <li>
+                        <a href="/tags/">Tags</a>
+                    </li>
+                    
+                    <li>
+                        <a href="/travel/">Travel</a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+        <!-- /.navbar-collapse -->
+    </div>
+    <!-- /.container -->
+</nav>
+<script>
+    // Drop Bootstarp low-performance Navbar
+    // Use customize navbar with high-quality material design animation
+    // in high-perf jank-free CSS3 implementation
+    var $body   = document.body;
+    var $toggle = document.querySelector('.navbar-toggle');
+    var $navbar = document.querySelector('#huxblog_navbar');
+    var $collapse = document.querySelector('.navbar-collapse');
+
+    var __HuxNav__ = {
+        close: function(){
+            $navbar.className = " ";
+            // wait until animation end.
+            setTimeout(function(){
+                // prevent frequently toggle
+                if($navbar.className.indexOf('in') < 0) {
+                    $collapse.style.height = "0px"
+                }
+            },400)
+        },
+        open: function(){
+            $collapse.style.height = "auto"
+            $navbar.className += " in";
+        }
+    }
+
+    // Bind Event
+    $toggle.addEventListener('click', function(e){
+        if ($navbar.className.indexOf('in') > 0) {
+            __HuxNav__.close()
+        }else{
+            __HuxNav__.open()
+        }
+    })
+
+    /**
+     * Since Fastclick is used to delegate 'touchstart' globally
+     * to hack 300ms delay in iOS by performing a fake 'click',
+     * Using 'e.stopPropagation' to stop 'touchstart' event from 
+     * $toggle/$collapse will break global delegation.
+     * 
+     * Instead, we use a 'e.target' filter to prevent handler
+     * added to document close HuxNav.  
+     *
+     * Also, we use 'click' instead of 'touchstart' as compromise
+     */
+    document.addEventListener('click', function(e){
+        if(e.target == $toggle) return;
+        if(e.target.className == 'icon-bar') return;
+        __HuxNav__.close();
+    })
+</script>
+
+
+    <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)'], ['$', '$']],
+      displayMath: [['\\[', '\\]'], ['$$', '$$']],
+      processEscapes: true,
+      tags: 'ams',
+      packages: {'[+]': ['bm']}
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+    }
+  };
+</script>
+<script id="MathJax-script" async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+
+<!-- Post Content -->
+<article>
+    <div class="container">
+        <div class="row">
+
+    <!-- Post Container -->
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                post-container">
+
+                <div class="post-meta-header">
+                    <div class="post-tags">
+                        
+                        <a href="/tags/#Optimization" title="Optimization">Optimization</a>
+                        
+                    </div>
+                    <h1>Online Scaling for Operator Splitting without a Smooth Envelope</h1>
+                    
+                    <span class="meta">Posted by Wanyu Zhang on September 10, 2026</span>
+                </div>
+
+				<p><a href="https://proceedings.mlr.press/v291/gao25a.html">OSGM</a> uses online learning to choose preconditioners for gradient methods. Our recent work, <a href="https://arxiv.org/abs/2609.10732">Operator Splitting Methods with Online Scaling (OSOP)</a>, extends this idea to operator splitting methods. This is joint work with Wenzhi Gao and Madeleine Udell.</p>
+
+<p>The starting point is the <strong>envelope</strong>: an auxiliary objective that turns a splitting step into a gradient step in a suitable metric. Writing the envelope as $E$, the relation is $T(z)=z-B(z)\nabla E(z)$ under suitable assumptions, with $B(z)$ positive definite. Minimizing the envelope recovers a solution of the original problem. See my <a href="https://zwyhahaha.github.io/2026/06/10/envelope-function-for-extended-drs/">earlier post</a> for related background.</p>
+
+<p>The idea of OSOP is simple: apply OSGM with some adaptations to these envelopes. It tries $z-P(z-T(z))$ and learns $P$ from a designed feedback function. When the envelope is <strong>smooth and convex</strong>, we naturally have convergence guarantees. We also establish more general sufficient conditions to ensure smooth and convex envelopes.</p>
+
+<h2 id="however-envelope-can-be-nonsmooth">However, envelope can be nonsmooth</h2>
+
+<p>For PDHG on LPs, the envelope can have kinks. Consider</p>
+
+\[\min_{x\geq0}\;c^\top x
+\qquad\text{subject to}\qquad Ax=b,\]
+
+<p>with Lagrangian $L(x,y)=c^\top x+y^\top(b-Ax)$. For fixed $\tau,\sigma&gt;0$ with $\tau\sigma|A|_2^2&lt;1$, PDHG takes the step</p>
+
+\[x^+=[x-\tau(c-A^\top y)]_+,\qquad
+y^+=y+\sigma\bigl(b-A(2x^+-x)\bigr).\]
+
+<p>Here $[\cdot]_+$ replaces negative coordinates by zero. Using the <a href="https://www.seas.ucla.edu/~vandenbe/publications/pdhg.pdf">DRS reformulation of PDHG</a>, the associated envelope simplifies to</p>
+
+\[E_{\tau,\sigma}(x,y)
+={}c^\top x^+ +y^\top(b-Ax^+)
+-\tfrac{1}{2\tau}\|x^+-x\|^2
++\tfrac{\sigma}{2}\|b-A(2x^+-x)\|^2.\]
+
+<p>Unfortunately, this envelope is nonsmooth in general, so the smooth-envelope analysis no longer applies. Then a natural question is:</p>
+
+<p><strong>Can we accelerate operator splitting methods such as PDHG when the envelope is nonsmooth, or even a general fixed-point method?</strong></p>
+
+<h2 id="residual-feedback-contractive-t">Residual feedback (contractive $T$)</h2>
+
+<p>For a fixed-point method $z^+=T(z)$, define</p>
+
+\[r(z):=z-T(z),\qquad
+\ell_k(P):=\tfrac{\|r(z^k-Pr(z^k))\|}{\|r(z^k)\|}.\]
+
+<p>The residual vanishes exactly at a fixed point; the feedback measures its relative reduction. If $T$ is a contraction with factor $\rho&lt;1$, the identity scaling guarantees progress:</p>
+
+\[\ell_k(I)
+=\tfrac{\|T(z^k)-T^2(z^k)\|}{\|r(z^k)\|}
+\leq\rho.\]
+
+<p>For PDHG, we obtain a guarantee from a block of ordinary steps.</p>
+
+<h2 id="block-residual-feedback-general-t-with-sharpness">Block residual feedback (general $T$ with sharpness)</h2>
+
+<p>Let $Z^\star$ be the nonempty fixed-point set and $d(z):=\operatorname{dist}(z,Z^\star)$ in a fixed inner-product norm. Assume:</p>
+
+<ul>
+  <li>
+    <p><strong>Firm nonexpansiveness:</strong></p>
+
+\[\|T(z)-T(w)\|^2+\|r(z)-r(w)\|^2\leq\|z-w\|^2.\]
+  </li>
+  <li>
+    <p><strong>Sharpness:</strong> for a uniform $0&lt;\alpha&lt;1$ along the accepted iterates and their ordinary inner steps,</p>
+
+\[\alpha d(z)\leq\|r(z)\|.\]
+  </li>
+</ul>
+
+<p><strong>Block contraction.</strong> With $q:=\sqrt{1-\alpha^2}$, these assumptions give</p>
+
+\[\begin{aligned}
+d(T(z))^2&amp;\leq d(z)^2-\|r(z)\|^2\leq q^2d(z)^2,\\
+\|r(T^m(z))\|&amp;\leq d(T^m(z))
+\leq\tfrac{q^m}{\alpha}\|r(z)\|.
+\end{aligned}\]
+
+<p>Here we also used $|r(z)|\leq d(z)$, another consequence of firm nonexpansiveness. Choose $m$ so that $\rho_m:=q^m/\alpha&lt;1$.</p>
+
+<p><strong>Block update.</strong> Choose a compact convex scaling set $\mathcal P$ containing $I$, and initialize $P_0=I$. At each outer iteration:</p>
+
+\[\begin{aligned}
+b_k&amp;:=T^m(z^k),\qquad s_k:=z^k-b_k,\\
+u_k(P)&amp;:=z^k-Ps_k,\\
+\ell_k(P)&amp;:=\tfrac{\|r(u_k(P))\|}{\|r(z^k)\|},\\
+z^{k+1}&amp;\in\operatorname*{argmin}_{v\in\{u_k(P_k),\,b_k\}}\|r(v)\|,\\
+P_{k+1}&amp;:=\Pi_{\mathcal P}(P_k-\eta_kG_k).
+\end{aligned}\]
+
+<p>Stop when the residual is zero. Take $G_k$ from the trial loss, using a branch derivative at a projection kink, and update the learner even if its trial is rejected. Hold $s_k$ fixed when differentiating.</p>
+
+<p><strong>Linear convergence.</strong> Regardless of the learner’s choices,</p>
+
+\[\boxed{
+\begin{aligned}
+\|r(z^K)\|&amp;\leq\rho_m^K\|r(z^0)\|,\\
+d(z^K)&amp;\leq\tfrac{\rho_m^K}{\alpha}\|r(z^0)\|.
+\end{aligned}
+}\]
+
+<p><strong>Proof.</strong> The block comparison gives</p>
+
+\[\|r(z^{k+1})\|\leq\|r(b_k)\|\leq\rho_m\|r(z^k)\|.\]
+
+<p>Multiply over iterations and apply sharpness. Moreover, nonincreasing ordinary residuals give</p>
+
+\[\|s_k\|\leq m\|r(z^k)\|,
+\qquad
+\|z^{k+1}-z^k\|\leq Bm\|r(z^k)\|,\]
+
+<p>where $B:=\max_{P\in\mathcal P}|P|$. Summing the geometric tail proves linear convergence to a fixed point.</p>
+
+<p><strong>Choosing $m$.</strong> Without knowing $\alpha$, run the ordinary block until $|r(b_k)|\leq\theta|r(z^k)|$ for a fixed $0&lt;\theta&lt;1$. Uniform sharpness bounds the block length; acceptance gives contraction by $\theta$ per block.</p>
+
+<h2 id="application-on-pdhg-for-lp">Application on PDHG for LP</h2>
+
+<p>For the LP above, let $z=(x,y)$ and $T(z)=(x^+,y^+)$. Use the metric</p>
+
+\[M:=\begin{pmatrix}\tau^{-1}I&amp;A^\top\\ A&amp;\sigma^{-1}I\end{pmatrix},
+\qquad
+\|v\|_M:=\sqrt{v^\top Mv}.\]
+
+<p>PDHG is firmly nonexpansive in this metric (<a href="https://arxiv.org/abs/2305.02165">Lu and Yang</a>). For an LP with solutions, residual sharpness holds on bounded regions (<a href="https://arxiv.org/html/2407.16144v2#S3">Proposition 2</a>). Assume the trajectory is bounded, and choose a uniform $\alpha$ valid on a bounded neighborhood containing it. Keep $m$ fixed for the two-stage bound below.</p>
+
+<p>A practical choice is diagonal scaling. For $b_k=(\bar x,\bar y)$,</p>
+
+\[u_k(p)=
+\begin{pmatrix}
+x^k-p_x\odot(x^k-\bar x)\\
+y^k-p_y\odot(y^k-\bar y)
+\end{pmatrix},
+\qquad
+p_{k+1}=\operatorname{clip}_{[0,p_{\max}]}
+\bigl(p_k-\eta_k g_k\bigr),\]
+
+<p>with $p_0=\mathbf1$ and $p_{\max}&gt;1$. The feedback and acceptance rule use the same $M$-norm.</p>
+
+<h3 id="stage-i-active-set-identification">Stage I: active set identification</h3>
+
+<p>The block bound gives</p>
+
+\[\|r(z^k)\|_M\leq\rho_m^k\|r(z^0)\|_M,
+\qquad z^k\longrightarrow z^\star.\]
+
+<p>Assume the limit is <strong>strictly complementary</strong>:</p>
+
+\[x_i^\star&gt;0
+\quad\text{or}\quad
+c_i-A_i^\top y^\star&gt;0
+\qquad\text{for every }i,\]
+
+<p>where $A_i$ is column $i$ of $A$. Every projection input then has a nonzero limit. Since the scalings are bounded and $s_k\to0$, there is a finite $K_0$ after which the iterates, ordinary inner steps, and <strong>all allowed trials</strong> share one projection pattern. On this neighborhood,</p>
+
+\[T(u)=Hu+h,\qquad
+r(u)=(I-H)(u-z^\star).\]
+
+<h3 id="stage-ii-a-faster-local-rate">Stage II: a faster local rate</h3>
+
+<p>A better comparator exists after active-set identification. Let $\mathcal R:=\operatorname{range}(I-H)$ be the residual subspace. It is the $M$-orthogonal complement of the fixed directions. Firm nonexpansiveness and local sharpness imply</p>
+
+\[\|Hv\|_M^2
+\leq\|v\|_M^2-\|(I-H)v\|_M^2
+\leq q^2\|v\|_M^2,
+\qquad v\in\mathcal R.\]
+
+<p>Since $r(T^m(z))=H^m r(z)$ in this neighborhood,</p>
+
+\[\ell_k(I)\leq q^m=\alpha\rho_m&lt;\rho_m,
+\qquad k\geq K_0.\]
+
+<p>Thus the best fixed scaling along the local trajectory satisfies</p>
+
+\[\rho_\star:=
+\min_{P\in\mathcal P}\sup_{k\geq K_0}\ell_k(P)
+\leq q^m&lt;\rho_m.\]
+
+<p>After identification,</p>
+
+\[\ell_k(P)=
+\tfrac{\|(I-H)(z^k-Ps_k)-h\|_M}{\|r(z^k)\|_M}\]
+
+<p>is convex in $P$. Its subgradients are bounded because $|s_k|_M/|r(z^k)|_M\leq m$. Projected online subgradient descent with $\eta_k\propto(k+1)^{-1/2}$ therefore gives</p>
+
+\[\sum_{k=K_0}^{K_0+N-1}\ell_k(P_k)
+\leq N\rho_\star+R_N,
+\qquad R_N=O(\sqrt N).\]
+
+<p>The acceptance rule and the arithmetic-geometric mean inequality now give</p>
+
+\[\tfrac{\|r(z^{K_0+N})\|_M}{\|r(z^{K_0})\|_M}\leq\prod_{k=K_0}^{K_0+N-1}\ell_k(P_k)\leq\left(\rho_\star+\tfrac{R_N}{N}\right)^N.\]
+
+<p>Combining the two stages,</p>
+
+\[\boxed{
+\begin{aligned}
+\|r(z^{K_0+N})\|_M
+&amp;\leq\|r(z^0)\|_M\,
+\underbrace{\rho_m^{K_0}}_{\text{Stage I}}\\
+&amp;\quad{}\times
+\underbrace{\left(\rho_\star+O(N^{-1/2})\right)^N}_{\text{Stage II}},
+\qquad \rho_\star&lt;\rho_m.
+\end{aligned}
+}\]
+
+<p>The strict improvement here is over the Stage I bound. Relative to local PDHG, the learner competes with the best allowed fixed scaling; a diagonal family need not give a strict gain.</p>
+
+<p>This gives a theoretical counterpart to my earlier empirical work with Haihao Lu, <a href="https://arxiv.org/abs/2506.17650">Enhanced PDHG for Linear Programming with Online Preconditioning</a>. That method learns internal preconditioners using Lagrangian feedback; the result here concerns residual feedback with a block comparison. Trial evaluations cost extra work, so a better iteration rate still needs a runtime evaluation.</p>
+
+<h2 id="references">References</h2>
+
+<ul>
+  <li>Wenzhi Gao, Ya-Chi Chu, Yinyu Ye, and Madeleine Udell. <a href="https://proceedings.mlr.press/v291/gao25a.html">Gradient Methods with Online Scaling</a>, COLT 2025.</li>
+  <li>Wanyu Zhang, Wenzhi Gao, and Madeleine Udell. <a href="https://arxiv.org/abs/2609.10732">Operator Splitting Methods with Online Scaling</a>, 2026.</li>
+  <li>Daniel O’Connor and Lieven Vandenberghe. <a href="https://www.seas.ucla.edu/~vandenbe/publications/pdhg.pdf">On the equivalence of the primal-dual hybrid gradient method and Douglas–Rachford splitting</a>, Mathematical Programming, 2020.</li>
+  <li>Haihao Lu and Wanyu Zhang. <a href="https://arxiv.org/abs/2506.17650">Enhanced PDHG for Linear Programming with Online Preconditioning</a>, 2025.</li>
+  <li>Haihao Lu and Jinwen Yang. <a href="https://arxiv.org/abs/2305.02165">On a Unified and Simplified Proof for the Ergodic Convergence Rates of PPM, PDHG and ADMM</a>, 2023.</li>
+  <li>Haihao Lu and Jinwen Yang. <a href="https://arxiv.org/abs/2407.16144">Restarted Halpern PDHG for Linear Programming</a>, 2024.</li>
+</ul>
+
+
+                <hr style="visibility: hidden;">
+
+                <ul class="pager">
+                    
+                    <li class="previous">
+                        <a href="/2026/06/23/summer-alaska/" data-toggle="tooltip" data-placement="top" title="Summer Alaska">
+                        Previous<br>
+                        <span>Summer Alaska</span>
+                        </a>
+                    </li>
+                    
+                    
+                </ul>
+
+
+                <!--Gitalk评论start  -->
+                
+                <!-- Gitalk end -->
+
+                
+
+            </div>  
+
+    <!-- Side Catalog Container -->
+        
+            <div class="
+                col-lg-2 col-lg-offset-0
+                visible-lg-block
+                sidebar-container
+                catalog-container">
+                <div class="side-catalog">
+                    <ul class="catalog-body"></ul>
+                </div>
+            </div>
+        
+
+    <!-- Sidebar Container -->
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                sidebar-container">
+
+                <!-- Friends Blog -->
+                
+            </div>
+        </div>
+    </div>
+</article>
+
+
+
+
+
+
+<!-- async load function -->
+<script>
+    function async(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+<!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
+<script>
+    async("//cdnjs.cloudflare.com/ajax/libs/anchor-js/1.1.1/anchor.min.js",function(){
+        // BY Fix:去除标题前的‘#’ issues:<https://github.com/qiubaiying/qiubaiying.github.io/issues/137>
+        // anchors.options = {
+        //   visible: 'always',
+        //   placement: 'right',
+        //   icon: '#'
+        // };
+        anchors.add().remove('.post-meta-header h1').remove('.subheading').remove('.sidebar-container h5');
+    })
+</script>
+<style>
+    /* place left on bigger screen */
+    @media all and (min-width: 800px) {
+        .anchorjs-link{
+            position: absolute;
+            left: -0.75em;
+            font-size: 1.1em;
+            margin-top : -0.1em;
+        }
+    }
+</style>
+
+
+
+    <!-- jQuery -->
+<script src="/js/jquery.min.js "></script>
+
+<!-- Bootstrap Core JavaScript -->
+<script src="/js/bootstrap.min.js "></script>
+
+<!-- Custom Theme JavaScript -->
+<script src="/js/hux-blog.js "></script>
+
+<!-- Service Worker -->
+
+<script type="text/javascript">
+    if(navigator.serviceWorker){
+        // For security reasons, a service worker can only control the pages that are in the same directory level or below it. That's why we put sw.js at ROOT level.
+        navigator.serviceWorker
+            .register('/sw.js')
+            .then((registration) => {console.log('Service Worker Registered. ', registration)})
+            .catch((error) => {console.log('ServiceWorker registration failed: ', error)})
+    }
+</script>
+
+
+
+<!-- async load function -->
+<script>
+    function async(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+
+<!-- 
+     Because of the native support for backtick-style fenced code blocks 
+     right within the Markdown is landed in Github Pages, 
+     From V1.6, There is no need for Highlight.js, 
+     so Huxblog drops it officially.
+
+     - https://github.com/blog/2100-github-pages-now-faster-and-simpler-with-jekyll-3-0  
+     - https://help.github.com/articles/creating-and-highlighting-code-blocks/ 
+     - https://github.com/jneen/rouge/wiki/list-of-supported-languages-and-lexers   
+-->
+<!--
+    <script>
+        async("http://cdn.bootcss.com/highlight.js/8.6/highlight.min.js", function(){
+            hljs.initHighlightingOnLoad();
+        })
+    </script>
+    <link href="http://cdn.bootcss.com/highlight.js/8.6/styles/github.min.css" rel="stylesheet">
+-->
+
+
+<!-- jquery.tagcloud.js -->
+<script>
+    // only load tagcloud.js in tag.html
+    if($('#tag_cloud').length !== 0){
+        async('/js/jquery.tagcloud.js',function(){
+            $.fn.tagcloud.defaults = {
+                //size: {start: 1, end: 1, unit: 'em'},
+                color: {start: '#bbbbee', end: '#0085a1'},
+            };
+            $('#tag_cloud a').tagcloud();
+        })
+    }
+</script>
+
+<!--fastClick.js -->
+<script>
+    async("//cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.min.js", function(){
+        var $nav = document.querySelector("nav");
+        if($nav) FastClick.attach($nav);
+    })
+</script>
+
+
+<!-- Google Analytics -->
+
+
+
+<!-- Baidu Tongji -->
+
+
+
+
+<!-- Side Catalog -->
+
+<script type="text/javascript">
+    function generateCatalog (selector) {
+        var P = $('div.post-container'),a,n,t,l,i,c;
+        a = P.find('h2');
+        a.each(function () {
+            n = $(this).prop('tagName').toLowerCase();
+            i = "#"+$(this).prop('id');
+            t = $(this).text();
+            c = $('<a href="'+i+'" rel="nofollow">'+t+'</a>');
+            l = $('<li class="'+n+'_nav"></li>').append(c);
+            $(selector).append(l);
+        });
+        return true;    
+    }
+
+    generateCatalog(".catalog-body");
+
+    // toggle side catalog
+    $(".catalog-toggle").click((function(e){
+        e.preventDefault();
+        $('.side-catalog').toggleClass("fold")
+    }))
+
+    /*
+     * Doc: https://github.com/davist11/jQuery-One-Page-Nav
+     * Fork by Hux to support padding
+     */
+    async("/js/jquery.nav.js", function () {
+        $('.catalog-body').onePageNav({
+            currentClass: "active",
+            changeHash: !1,
+            easing: "swing",
+            filter: "",
+            scrollSpeed: 700,
+            scrollOffset: 0,
+            scrollThreshold: .2,
+            begin: null,
+            end: null,
+            scrollChange: null,
+            padding: 80
+        });
+    });
+</script>
+
+
+
+
+<!-- Image to hack wechat -->
+<img src="/img/apple-touch-icon.png" width="0" height="0" />
+<!-- Migrate from head to bottom, no longer block render and still work -->
+
+</body>
+
+</html>

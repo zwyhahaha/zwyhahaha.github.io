@@ -20,7 +20,7 @@
     <meta name="keywords"  content="Blog">
     <meta name="theme-color" content="#000000">
     
-    <title>Wanyu Zhang</title>
+    <title>About - Wanyu Zhang</title>
 
     <!-- Web App Manifest -->
     <link rel="manifest" href="/pwa/manifest.json">
@@ -90,11 +90,10 @@
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
                     <li>
-                        <a href="/">Blogs</a>
+                        <a href="/" aria-current="page">About</a>
                     </li>
-                    
                     <li>
-                        <a href="/about/">About</a>
+                        <a href="/blogs/">Blogs</a>
                     </li>
                     
                     <li>
@@ -170,422 +169,159 @@
 <div class="container">
 	<div class="row">
         
-<!-- NO SIDEBAR (Home page) -->
-    <!-- PostList Container -->
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 postlist-container">
-                <h1 style="margin-top: 30px;">Blogs</h1>
+<!-- USE SIDEBAR (for pages like About) -->
+    <!-- Content Container -->
+    		<div class="
+                col-lg-8 col-lg-offset-1
+                col-md-8 col-md-offset-1
+                col-sm-12
+                col-xs-12
+                postlist-container
+            ">
+                <h1 style="margin-top: 30px;">About Me</h1>
+    			<style>
+    .about-content a,
+    .about-content a:visited,
+    .about-content a:hover,
+    .about-content a:focus {
+        color: #008080;
+        text-decoration: none;
+    }
+</style>
+
+<div class="about-content">
+<p>I am Wanyu Zhang, a second-year PhD student at Stanford MS&amp;E working with Prof. Madeleine Udell. Previously, I obtained my bachelor's degree at Shanghai University of Finance and Economics in 2025, where I was fortunate to work with Prof. Yinyu Ye, Prof.Dongdong Ge, and Prof. Huikang Liu.</p>
+
+<p>My research interest lies in <strong>large-scale optimization</strong>, especially accelerating optimization algorithms with online learning and machine learning methods.</p>
+
+<h3>Publications</h3>
+
+<ol>
+    <li style="margin-bottom: 16px;">
+        <a href="https://proceedings.mlr.press/v306/chen26ah.html" target="_blank"><strong>Data-driven Mixed Integer Optimization through Probabilistic Multi-variable Branching</strong></a><br>
+        Yanguang Chen, Wenzhi Gao, <strong>Wanyu Zhang</strong>, Dongdong Ge, Huikang Liu, Yinyu Ye<br>
+        <em>ICML</em>, 2026.
+    </li>
+    <li style="margin-bottom: 16px;">
+        <a href="https://pubsonline.informs.org/doi/10.1287/ijoc.2024.0983" target="_blank"><strong>Restarted Primal-Dual Hybrid Conjugate Gradient Method for Large-Scale Quadratic Programming</strong></a><br>
+        Yicheng Huang, <strong>Wanyu Zhang</strong>, Hongpei Li, Dongdong Ge, Huikang Liu, Yinyu Ye<br>
+        <em>INFORMS Journal on Computing</em>, 2025.
+    </li>
+</ol>
+
+<h3>Preprints</h3>
+
+<p>The following work leverages online learning methods to accelerate operator splitting methods (FBS, DRS, ADMM, PDHG) and stochastic gradient methods.</p>
+
+<ol>
+    <li style="margin-bottom: 16px;">
+        <a href="https://arxiv.org/abs/2609.10732" target="_blank"><strong>Operator Splitting Methods with Online Scaling</strong></a><br>
+        <strong>Wanyu Zhang</strong>, Wenzhi Gao, Madeleine Udell<br>
+        <em>Major Revision at Mathematical Programming</em>, 2026.
+        <span style="color: #777;">The discussion when the envelope is nonsmooth is in the <a href="/2026/09/10/online-scaling-without-a-smooth-envelope/">blog post</a>.</span>
+    </li>
+    <li style="margin-bottom: 16px;">
+        <a href="https://arxiv.org/abs/2609.11751" target="_blank"><strong>Stochastic Gradient Methods with Online Scaling</strong></a><br>
+        <strong>Wanyu Zhang</strong>, Wenzhi Gao, Yinyu Ye, Madeleine Udell<br>
+        <em>Major Revision at SIAM Journal on Mathematics of Data Science (SIMODS)</em>, 2026.<br>
+    </li>
+    <li style="margin-bottom: 16px;">
+        <a href="https://arxiv.org/abs/2506.17650" target="_blank"><strong>Enhanced PDHG for Linear Programming with Online Preconditioning</strong></a><br>
+        Haihao Lu, <strong>Wanyu Zhang</strong><br>
+        <em>arXiv preprint</em>, 2025.<br>
+        <span style="color: #777;">This work is empirical and the <a href="/2026/09/10/online-scaling-without-a-smooth-envelope/">blog post</a> provides a theoretical explanation on how and why online scaling works for PDHG on LP.</span>
+    </li>
+</ol>
+
+<h3>Talks</h3>
+
+<p style="margin-bottom: 4px;"><a href="https://arxiv.org/abs/2609.10732" target="_blank"><strong>Operator Splitting Methods with Online Scaling</strong></a></p>
+<ul>
+    <li><em>INFORMS Annual Meeting</em>, San Francisco, CA, November 2026.</li>
+    <li><em>Joint Mathematics Meetings (JMM)</em>, Chicago, IL, January 2027.</li>
+    <li><em>International Symposium on Mathematical Programming (ISMP 2027)</em>, Amsterdam, Netherlands, July 2027.</li>
+</ul>
+
+<h3>Teaching</h3>
+
+<ul>
+    <li>Course Assistant, <em>CME 307: Optimization</em>, Stanford University, Spring 2026.</li>
+</ul>
+</div>
+
+    		</div>
+    <!-- Sidebar Container -->
+            <div class="
+                col-lg-3 col-lg-offset-0
+                col-md-3 col-md-offset-0
+                col-sm-12
+                col-xs-12
+                sidebar-container
+            ">
+                <!-- Short About -->
+                <section class="visible-md visible-lg" style="margin-top: 85px;">
+                    <div class="short-about">
+                        
+                            <a href="/">
+                                <img src="/img/26_no_glasses.jpg"/>
+                            </a>
+                        
+                        <!-- SNS Link -->
+                        <ul class="list-inline">
+                            
+                            
+                            
+                            
+                            
+                            
+                            <li>
+                                <a target="_blank" href="https://github.com/zwyhahaha">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fa fa-circle fa-stack-2x"></i>
+                                        <i class="fa fa-github fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            
+			                
+                            <li>
+                                <a target="_blank" href="https://scholar.google.com/citations?user=Xt9MRH8AAAAJ&hl">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fa fa-circle fa-stack-2x"></i>
+                                        <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            
+                            
+                            <li>
+                                <a target="_blank" href="https://www.linkedin.com/in/zwanyu">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fa fa-circle fa-stack-2x"></i>
+                                        <i class="fa fa-linkedin fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            
+                            
+                            <li>
+                                <a href="/feed.xml">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fa fa-circle fa-stack-2x"></i>
+                                        <i class="fa fa-rss fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            
+                        </ul>
+                        
+                            <p>✉️ zwanyu@stanford.edu</p>
+                        
+                    </div>
+                </section>
+                <!-- Friends Blog -->
                 
-  
-<div class="post-preview">
-    <a href="/2026/06/10/envelope-function-for-extended-drs/">
-        <h2 class="post-title">
-            Envelope Function for Extended DRS
-        </h2>
-        
-        <div class="post-content-preview">
-            Operator splitting methods, like forward backward splitting (FBS) and Douglas-Rachford splitting (DRS), can be viewed as gradient descent on the envelope function. This point of view is useful beca...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on June 10, 2026
-    </p>
-</div>
-<hr>
-  
-
-  
-
-  
-
-  
-<div class="post-preview">
-    <a href="/2026/02/07/PIT/">
-        <h2 class="post-title">
-            Polynomial Identity Testing and Schwartz-Zippel Lemma
-        </h2>
-        
-        <div class="post-content-preview">
-            Given two polynomials $f$ and $g$, like $x_1^2 - x_2^2$ and $(x_1 + x_2)(x_1 - x_2)$, how do we determine whether they are equal? This problem is known as Polynomial Identity Testing (PIT), which i...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on February 7, 2026
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2026/02/06/Asymptotic-Memoryless/">
-        <h2 class="post-title">
-            Asymptotic Memoryless of Markov Chains
-        </h2>
-        
-        <div class="post-content-preview">
-            This is the first post in a series of notes taken from the Stochastic Systems class (MS&amp;E 321) taught by Professor Peter Glynn. This series will be updated as the course progresses.
-
-A fundamen...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on February 6, 2026
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2026/02/05/From-DRS-to-ADMM/">
-        <h2 class="post-title">
-            A Step-by-step Derivation of ADMM from DRS
-        </h2>
-        
-        <div class="post-content-preview">
-            In this note, we present a step-by-step derivation of the Alternating Direction Method of Multipliers (ADMM) from Douglas-Rachford Splitting (DRS). This derivation is adapted from the book below an...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on February 5, 2026
-    </p>
-</div>
-<hr>
-  
-
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/09/06/AutoLyap/">
-        <h2 class="post-title">
-            Generating Lyapunov Functions for Gradient Descent by SDP
-        </h2>
-        
-        <div class="post-content-preview">
-            This blog is the reading note of the following paper:
-
-
-  [1] Taylor, Adrien, Bryan Van Scoy, and Laurent Lessard. ‘‘Lyapunov functions for first-order methods: Tight automated convergence guarante...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on September 6, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/07/07/FirstTalk/">
-        <h2 class="post-title">
-            Reflections from My First Academic Talk
-        </h2>
-        
-        <div class="post-content-preview">
-            I just gave my first academic talk at a conference at SJTU IIC yesterday. I presented an ongoing project, and I had hesitated for a long time about whether to give a talk on an “incomplete” work. I...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on July 7, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/06/22/Resource/">
-        <h2 class="post-title">
-            Helpful Resources in Grad School
-        </h2>
-        
-        <div class="post-content-preview">
-            I’ve benefited greatly from reading advice posts—especially during my graduate school application. In this post, I’ve collected some of the most helpful resources I’ve come across, covering both gr...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on June 22, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/05/23/ServerEnv/">
-        <h2 class="post-title">
-            Routines for Setting Up a New Server
-        </h2>
-        
-        <div class="post-content-preview">
-            Lately, I’ve been running deep learning experiments across different computing clusters. Every time I switch to a new server, I have to go through a series of setup steps to get my environment read...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on May 23, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/05/19/IPLB/">
-        <h2 class="post-title">
-            Optimizing EPLB by Integer (Conic) Linear Programming
-        </h2>
-        
-        <div class="post-content-preview">
-            In the last post, I reviewed the code of EPLB (Expert Parallelism Load Balancer). As a quick recap, EPLB is a toolbox for expert load balancing in the MoE architecture, it outputs the expert replic...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on May 19, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/05/17/EPLB/">
-        <h2 class="post-title">
-            Code Review | Expert Parallelism Load Balancer
-        </h2>
-        
-        <div class="post-content-preview">
-            DeepSeek recently released a simple yet effective toolbox for load balancing in Mixture of Experts (MoE) architectures. The EPLB toolbox consists of only one Python file and has already received 1....
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on May 17, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/05/01/TeX/">
-        <h2 class="post-title">
-            Writing LaTeX Locally on macOS
-        </h2>
-        
-        <div class="post-content-preview">
-            Previously, I used Overleaf to write .tex files. It’s convenient, beginner-friendly, and great for collaboration. However, it only works online, which means you can’t draft your paper on a flight (...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on May 1, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/04/10/SGD/">
-        <h2 class="post-title">
-            High Probability Analysis for SGD
-        </h2>
-        
-        <h3 class="post-subtitle">
-            Beyond Bounded Domain and Bounded Gradients
-        </h3>
-        
-        <div class="post-content-preview">
-            Long time no see! This one is the longest post I have written so far—so grab a drink, it will take a little time to read! For better readability, you can refer to the pdf version.
-
-I am learning ho...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on April 10, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/03/04/contraction/">
-        <h2 class="post-title">
-            Proof of the Contraction Properties of PDHG
-        </h2>
-        
-        <div class="post-content-preview">
-            In this blog, we introduce how to simply derive the nonexpansiveness and contraction properties of primal-dual hybrid gradient method (PDHG) iteration through the language of operator theory.
-
-In [...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on March 4, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2025/02/25/What-is-Good-Research/">
-        <h2 class="post-title">
-            What is Good Research? A Catalog of Professional Views
-        </h2>
-        
-        <div class="post-content-preview">
-            I’ve been quite busy with PhD interviews recently, and I’ve found the experience to be very rewarding. I see interviews as a great opportunity to engage in meaningful conversations with experts. Du...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on February 25, 2025
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2024/11/06/TeXmacs-Tips/">
-        <h2 class="post-title">
-            TeXmacs Tips
-        </h2>
-        
-        <h3 class="post-subtitle">
-            Efficient Math Typing, Crash Fixes, and More
-        </h3>
-        
-        <div class="post-content-preview">
-            About TeXmacs
-
-TeXmacs is my favorite text editor, especially useful for those who frequently need to type mathematical formulas. I highly recommend giving it a try!
-
-In case you need help getting ...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on November 6, 2024
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2024/11/05/Performance-Estimation-Problems-II/">
-        <h2 class="post-title">
-            Performance Estimation Problems II
-        </h2>
-        
-        <h3 class="post-subtitle">
-            Convergence Proofs and Stepsize Optimization
-        </h3>
-        
-        <div class="post-content-preview">
-            This is the second post in a series on Performance Estimation Problems (PEP). In this post, I’ll introduce applications of the PEP framework, particularly in convergence proofs and stepsize optimiz...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on November 5, 2024
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2024/11/01/Performance-Estimation-Problems-I/">
-        <h2 class="post-title">
-            Performance Estimation Problems I
-        </h2>
-        
-        <h3 class="post-subtitle">
-            Methodology Review
-        </h3>
-        
-        <div class="post-content-preview">
-            This is the first post in a new series on Performance Estimation Problems (PEP). I’ve divided the series into two parts: the first introduces the PEP framework, and the second covers applications o...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on November 1, 2024
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2024/09/04/Polynomial-Optimization-II/">
-        <h2 class="post-title">
-            Polynomial Optimization II
-        </h2>
-        
-        <h3 class="post-subtitle">
-            Multivariant problems
-        </h3>
-        
-        <div class="post-content-preview">
-            This note is taken from the summer course, in which Prof.Cédric Josz makes everything clear and intuitive! This blog is about multivariate polynomial optimization, including both unconstrained and ...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on September 4, 2024
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2024/08/14/Polynomial-Optimization-I/">
-        <h2 class="post-title">
-            Polynomial Optimization I
-        </h2>
-        
-        <h3 class="post-subtitle">
-            Univariant unconstrained problems
-        </h3>
-        
-        <div class="post-content-preview">
-            This note is taken from the summer course, in which Prof.Cédric Josz makes everything clear and intuitive! This blog is about univariate unconstrained polynomial optimization, and the multivariate ...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on August 14, 2024
-    </p>
-</div>
-<hr>
-  
-
-  
-<div class="post-preview">
-    <a href="/2024/08/02/Equivalence-of-PDHG-and-DRS/">
-        <h2 class="post-title">
-            Equivalence of PDHG and DRS
-        </h2>
-        
-        <div class="post-content-preview">
-            It is common to hear that Primal-Dual Hybrid Gradient (PDHG) and Douglas-Rachford Splitting (DRS) are equivalent, and this blog is about why. I read Daniel and Vandenberghe’s paper [1] and organize...
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by Wanyu Zhang on August 2, 2024
-    </p>
-</div>
-<hr>
-  
-
-
-            </div>
+    		</div>
         
 	</div>
 </div>
@@ -679,7 +415,6 @@ In case you need help getting ...
 
 
 <!-- Side Catalog -->
-
 
 
 

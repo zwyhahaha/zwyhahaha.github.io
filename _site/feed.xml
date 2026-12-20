@@ -5,9 +5,292 @@
     <description></description>
     <link>http://localhost:4000/</link>
     <atom:link href="http://localhost:4000/feed.xml" rel="self" type="application/rss+xml" />
-    <pubDate>Wed, 10 Jun 2026 20:50:54 -0700</pubDate>
-    <lastBuildDate>Wed, 10 Jun 2026 20:50:54 -0700</lastBuildDate>
+    <pubDate>Sun, 20 Dec 2026 15:14:03 -0800</pubDate>
+    <lastBuildDate>Sun, 20 Dec 2026 15:14:03 -0800</lastBuildDate>
     <generator>Jekyll v4.4.1</generator>
+    
+      <item>
+        <title>Online Scaling for Operator Splitting without a Smooth Envelope</title>
+        <description>&lt;p&gt;&lt;a href=&quot;https://proceedings.mlr.press/v291/gao25a.html&quot;&gt;OSGM&lt;/a&gt; uses online learning to choose preconditioners for gradient methods. Our recent work, &lt;a href=&quot;https://arxiv.org/abs/2609.10732&quot;&gt;Operator Splitting Methods with Online Scaling (OSOP)&lt;/a&gt;, extends this idea to operator splitting methods. This is joint work with Wenzhi Gao and Madeleine Udell.&lt;/p&gt;
+
+&lt;p&gt;The starting point is the &lt;strong&gt;envelope&lt;/strong&gt;: an auxiliary objective that turns a splitting step into a gradient step in a suitable metric. Writing the envelope as $E$, the relation is $T(z)=z-B(z)\nabla E(z)$ under suitable assumptions, with $B(z)$ positive definite. Minimizing the envelope recovers a solution of the original problem. See my &lt;a href=&quot;https://zwyhahaha.github.io/2026/06/10/envelope-function-for-extended-drs/&quot;&gt;earlier post&lt;/a&gt; for related background.&lt;/p&gt;
+
+&lt;p&gt;The idea of OSOP is simple: apply OSGM with some adaptations to these envelopes. It tries $z-P(z-T(z))$ and learns $P$ from a designed feedback function. When the envelope is &lt;strong&gt;smooth and convex&lt;/strong&gt;, we naturally have convergence guarantees. We also establish more general sufficient conditions to ensure smooth and convex envelopes.&lt;/p&gt;
+
+&lt;h2 id=&quot;however-envelope-can-be-nonsmooth&quot;&gt;However, envelope can be nonsmooth&lt;/h2&gt;
+
+&lt;p&gt;For PDHG on LPs, the envelope can have kinks. Consider&lt;/p&gt;
+
+\[\min_{x\geq0}\;c^\top x
+\qquad\text{subject to}\qquad Ax=b,\]
+
+&lt;p&gt;with Lagrangian $L(x,y)=c^\top x+y^\top(b-Ax)$. For fixed $\tau,\sigma&amp;gt;0$ with $\tau\sigma|A|_2^2&amp;lt;1$, PDHG takes the step&lt;/p&gt;
+
+\[x^+=[x-\tau(c-A^\top y)]_+,\qquad
+y^+=y+\sigma\bigl(b-A(2x^+-x)\bigr).\]
+
+&lt;p&gt;Here $[\cdot]_+$ replaces negative coordinates by zero. Using the &lt;a href=&quot;https://www.seas.ucla.edu/~vandenbe/publications/pdhg.pdf&quot;&gt;DRS reformulation of PDHG&lt;/a&gt;, the associated envelope simplifies to&lt;/p&gt;
+
+\[E_{\tau,\sigma}(x,y)
+={}c^\top x^+ +y^\top(b-Ax^+)
+-\tfrac{1}{2\tau}\|x^+-x\|^2
++\tfrac{\sigma}{2}\|b-A(2x^+-x)\|^2.\]
+
+&lt;p&gt;Unfortunately, this envelope is nonsmooth in general, so the smooth-envelope analysis no longer applies. Then a natural question is:&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Can we accelerate operator splitting methods such as PDHG when the envelope is nonsmooth, or even a general fixed-point method?&lt;/strong&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;residual-feedback-contractive-t&quot;&gt;Residual feedback (contractive $T$)&lt;/h2&gt;
+
+&lt;p&gt;For a fixed-point method $z^+=T(z)$, define&lt;/p&gt;
+
+\[r(z):=z-T(z),\qquad
+\ell_k(P):=\tfrac{\|r(z^k-Pr(z^k))\|}{\|r(z^k)\|}.\]
+
+&lt;p&gt;The residual vanishes exactly at a fixed point; the feedback measures its relative reduction. If $T$ is a contraction with factor $\rho&amp;lt;1$, the identity scaling guarantees progress:&lt;/p&gt;
+
+\[\ell_k(I)
+=\tfrac{\|T(z^k)-T^2(z^k)\|}{\|r(z^k)\|}
+\leq\rho.\]
+
+&lt;p&gt;For PDHG, we obtain a guarantee from a block of ordinary steps.&lt;/p&gt;
+
+&lt;h2 id=&quot;block-residual-feedback-general-t-with-sharpness&quot;&gt;Block residual feedback (general $T$ with sharpness)&lt;/h2&gt;
+
+&lt;p&gt;Let $Z^\star$ be the nonempty fixed-point set and $d(z):=\operatorname{dist}(z,Z^\star)$ in a fixed inner-product norm. Assume:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;
+    &lt;p&gt;&lt;strong&gt;Firm nonexpansiveness:&lt;/strong&gt;&lt;/p&gt;
+
+\[\|T(z)-T(w)\|^2+\|r(z)-r(w)\|^2\leq\|z-w\|^2.\]
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;p&gt;&lt;strong&gt;Sharpness:&lt;/strong&gt; for a uniform $0&amp;lt;\alpha&amp;lt;1$ along the accepted iterates and their ordinary inner steps,&lt;/p&gt;
+
+\[\alpha d(z)\leq\|r(z)\|.\]
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;Block contraction.&lt;/strong&gt; With $q:=\sqrt{1-\alpha^2}$, these assumptions give&lt;/p&gt;
+
+\[\begin{aligned}
+d(T(z))^2&amp;amp;\leq d(z)^2-\|r(z)\|^2\leq q^2d(z)^2,\\
+\|r(T^m(z))\|&amp;amp;\leq d(T^m(z))
+\leq\tfrac{q^m}{\alpha}\|r(z)\|.
+\end{aligned}\]
+
+&lt;p&gt;Here we also used $|r(z)|\leq d(z)$, another consequence of firm nonexpansiveness. Choose $m$ so that $\rho_m:=q^m/\alpha&amp;lt;1$.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Block update.&lt;/strong&gt; Choose a compact convex scaling set $\mathcal P$ containing $I$, and initialize $P_0=I$. At each outer iteration:&lt;/p&gt;
+
+\[\begin{aligned}
+b_k&amp;amp;:=T^m(z^k),\qquad s_k:=z^k-b_k,\\
+u_k(P)&amp;amp;:=z^k-Ps_k,\\
+\ell_k(P)&amp;amp;:=\tfrac{\|r(u_k(P))\|}{\|r(z^k)\|},\\
+z^{k+1}&amp;amp;\in\operatorname*{argmin}_{v\in\{u_k(P_k),\,b_k\}}\|r(v)\|,\\
+P_{k+1}&amp;amp;:=\Pi_{\mathcal P}(P_k-\eta_kG_k).
+\end{aligned}\]
+
+&lt;p&gt;Stop when the residual is zero. Take $G_k$ from the trial loss, using a branch derivative at a projection kink, and update the learner even if its trial is rejected. Hold $s_k$ fixed when differentiating.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Linear convergence.&lt;/strong&gt; Regardless of the learner’s choices,&lt;/p&gt;
+
+\[\boxed{
+\begin{aligned}
+\|r(z^K)\|&amp;amp;\leq\rho_m^K\|r(z^0)\|,\\
+d(z^K)&amp;amp;\leq\tfrac{\rho_m^K}{\alpha}\|r(z^0)\|.
+\end{aligned}
+}\]
+
+&lt;p&gt;&lt;strong&gt;Proof.&lt;/strong&gt; The block comparison gives&lt;/p&gt;
+
+\[\|r(z^{k+1})\|\leq\|r(b_k)\|\leq\rho_m\|r(z^k)\|.\]
+
+&lt;p&gt;Multiply over iterations and apply sharpness. Moreover, nonincreasing ordinary residuals give&lt;/p&gt;
+
+\[\|s_k\|\leq m\|r(z^k)\|,
+\qquad
+\|z^{k+1}-z^k\|\leq Bm\|r(z^k)\|,\]
+
+&lt;p&gt;where $B:=\max_{P\in\mathcal P}|P|$. Summing the geometric tail proves linear convergence to a fixed point.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Choosing $m$.&lt;/strong&gt; Without knowing $\alpha$, run the ordinary block until $|r(b_k)|\leq\theta|r(z^k)|$ for a fixed $0&amp;lt;\theta&amp;lt;1$. Uniform sharpness bounds the block length; acceptance gives contraction by $\theta$ per block.&lt;/p&gt;
+
+&lt;h2 id=&quot;application-on-pdhg-for-lp&quot;&gt;Application on PDHG for LP&lt;/h2&gt;
+
+&lt;p&gt;For the LP above, let $z=(x,y)$ and $T(z)=(x^+,y^+)$. Use the metric&lt;/p&gt;
+
+\[M:=\begin{pmatrix}\tau^{-1}I&amp;amp;A^\top\\ A&amp;amp;\sigma^{-1}I\end{pmatrix},
+\qquad
+\|v\|_M:=\sqrt{v^\top Mv}.\]
+
+&lt;p&gt;PDHG is firmly nonexpansive in this metric (&lt;a href=&quot;https://arxiv.org/abs/2305.02165&quot;&gt;Lu and Yang&lt;/a&gt;). For an LP with solutions, residual sharpness holds on bounded regions (&lt;a href=&quot;https://arxiv.org/html/2407.16144v2#S3&quot;&gt;Proposition 2&lt;/a&gt;). Assume the trajectory is bounded, and choose a uniform $\alpha$ valid on a bounded neighborhood containing it. Keep $m$ fixed for the two-stage bound below.&lt;/p&gt;
+
+&lt;p&gt;A practical choice is diagonal scaling. For $b_k=(\bar x,\bar y)$,&lt;/p&gt;
+
+\[u_k(p)=
+\begin{pmatrix}
+x^k-p_x\odot(x^k-\bar x)\\
+y^k-p_y\odot(y^k-\bar y)
+\end{pmatrix},
+\qquad
+p_{k+1}=\operatorname{clip}_{[0,p_{\max}]}
+\bigl(p_k-\eta_k g_k\bigr),\]
+
+&lt;p&gt;with $p_0=\mathbf1$ and $p_{\max}&amp;gt;1$. The feedback and acceptance rule use the same $M$-norm.&lt;/p&gt;
+
+&lt;h3 id=&quot;stage-i-active-set-identification&quot;&gt;Stage I: active set identification&lt;/h3&gt;
+
+&lt;p&gt;The block bound gives&lt;/p&gt;
+
+\[\|r(z^k)\|_M\leq\rho_m^k\|r(z^0)\|_M,
+\qquad z^k\longrightarrow z^\star.\]
+
+&lt;p&gt;Assume the limit is &lt;strong&gt;strictly complementary&lt;/strong&gt;:&lt;/p&gt;
+
+\[x_i^\star&amp;gt;0
+\quad\text{or}\quad
+c_i-A_i^\top y^\star&amp;gt;0
+\qquad\text{for every }i,\]
+
+&lt;p&gt;where $A_i$ is column $i$ of $A$. Every projection input then has a nonzero limit. Since the scalings are bounded and $s_k\to0$, there is a finite $K_0$ after which the iterates, ordinary inner steps, and &lt;strong&gt;all allowed trials&lt;/strong&gt; share one projection pattern. On this neighborhood,&lt;/p&gt;
+
+\[T(u)=Hu+h,\qquad
+r(u)=(I-H)(u-z^\star).\]
+
+&lt;h3 id=&quot;stage-ii-a-faster-local-rate&quot;&gt;Stage II: a faster local rate&lt;/h3&gt;
+
+&lt;p&gt;A better comparator exists after active-set identification. Let $\mathcal R:=\operatorname{range}(I-H)$ be the residual subspace. It is the $M$-orthogonal complement of the fixed directions. Firm nonexpansiveness and local sharpness imply&lt;/p&gt;
+
+\[\|Hv\|_M^2
+\leq\|v\|_M^2-\|(I-H)v\|_M^2
+\leq q^2\|v\|_M^2,
+\qquad v\in\mathcal R.\]
+
+&lt;p&gt;Since $r(T^m(z))=H^m r(z)$ in this neighborhood,&lt;/p&gt;
+
+\[\ell_k(I)\leq q^m=\alpha\rho_m&amp;lt;\rho_m,
+\qquad k\geq K_0.\]
+
+&lt;p&gt;Thus the best fixed scaling along the local trajectory satisfies&lt;/p&gt;
+
+\[\rho_\star:=
+\min_{P\in\mathcal P}\sup_{k\geq K_0}\ell_k(P)
+\leq q^m&amp;lt;\rho_m.\]
+
+&lt;p&gt;After identification,&lt;/p&gt;
+
+\[\ell_k(P)=
+\tfrac{\|(I-H)(z^k-Ps_k)-h\|_M}{\|r(z^k)\|_M}\]
+
+&lt;p&gt;is convex in $P$. Its subgradients are bounded because $|s_k|_M/|r(z^k)|_M\leq m$. Projected online subgradient descent with $\eta_k\propto(k+1)^{-1/2}$ therefore gives&lt;/p&gt;
+
+\[\sum_{k=K_0}^{K_0+N-1}\ell_k(P_k)
+\leq N\rho_\star+R_N,
+\qquad R_N=O(\sqrt N).\]
+
+&lt;p&gt;The acceptance rule and the arithmetic-geometric mean inequality now give&lt;/p&gt;
+
+\[\tfrac{\|r(z^{K_0+N})\|_M}{\|r(z^{K_0})\|_M}\leq\prod_{k=K_0}^{K_0+N-1}\ell_k(P_k)\leq\left(\rho_\star+\tfrac{R_N}{N}\right)^N.\]
+
+&lt;p&gt;Combining the two stages,&lt;/p&gt;
+
+\[\boxed{
+\begin{aligned}
+\|r(z^{K_0+N})\|_M
+&amp;amp;\leq\|r(z^0)\|_M\,
+\underbrace{\rho_m^{K_0}}_{\text{Stage I}}\\
+&amp;amp;\quad{}\times
+\underbrace{\left(\rho_\star+O(N^{-1/2})\right)^N}_{\text{Stage II}},
+\qquad \rho_\star&amp;lt;\rho_m.
+\end{aligned}
+}\]
+
+&lt;p&gt;The strict improvement here is over the Stage I bound. Relative to local PDHG, the learner competes with the best allowed fixed scaling; a diagonal family need not give a strict gain.&lt;/p&gt;
+
+&lt;p&gt;This gives a theoretical counterpart to my earlier empirical work with Haihao Lu, &lt;a href=&quot;https://arxiv.org/abs/2506.17650&quot;&gt;Enhanced PDHG for Linear Programming with Online Preconditioning&lt;/a&gt;. That method learns internal preconditioners using Lagrangian feedback; the result here concerns residual feedback with a block comparison. Trial evaluations cost extra work, so a better iteration rate still needs a runtime evaluation.&lt;/p&gt;
+
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Wenzhi Gao, Ya-Chi Chu, Yinyu Ye, and Madeleine Udell. &lt;a href=&quot;https://proceedings.mlr.press/v291/gao25a.html&quot;&gt;Gradient Methods with Online Scaling&lt;/a&gt;, COLT 2025.&lt;/li&gt;
+  &lt;li&gt;Wanyu Zhang, Wenzhi Gao, and Madeleine Udell. &lt;a href=&quot;https://arxiv.org/abs/2609.10732&quot;&gt;Operator Splitting Methods with Online Scaling&lt;/a&gt;, 2026.&lt;/li&gt;
+  &lt;li&gt;Daniel O’Connor and Lieven Vandenberghe. &lt;a href=&quot;https://www.seas.ucla.edu/~vandenbe/publications/pdhg.pdf&quot;&gt;On the equivalence of the primal-dual hybrid gradient method and Douglas–Rachford splitting&lt;/a&gt;, Mathematical Programming, 2020.&lt;/li&gt;
+  &lt;li&gt;Haihao Lu and Wanyu Zhang. &lt;a href=&quot;https://arxiv.org/abs/2506.17650&quot;&gt;Enhanced PDHG for Linear Programming with Online Preconditioning&lt;/a&gt;, 2025.&lt;/li&gt;
+  &lt;li&gt;Haihao Lu and Jinwen Yang. &lt;a href=&quot;https://arxiv.org/abs/2305.02165&quot;&gt;On a Unified and Simplified Proof for the Ergodic Convergence Rates of PPM, PDHG and ADMM&lt;/a&gt;, 2023.&lt;/li&gt;
+  &lt;li&gt;Haihao Lu and Jinwen Yang. &lt;a href=&quot;https://arxiv.org/abs/2407.16144&quot;&gt;Restarted Halpern PDHG for Linear Programming&lt;/a&gt;, 2024.&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        <pubDate>Thu, 10 Sep 2026 00:00:00 -0700</pubDate>
+        <link>http://localhost:4000/2026/09/10/online-scaling-without-a-smooth-envelope/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026/09/10/online-scaling-without-a-smooth-envelope/</guid>
+        
+        <category>Optimization</category>
+        
+        
+      </item>
+    
+      <item>
+        <title>Summer Alaska</title>
+        <description>&lt;p&gt;We visited three coastal towns in Alaska: Ketchikan, Juneau, and Skagway, where we also took a drive into the Yukon, Canada. The scenery was stunning: snowy peaks, emerald waters, whales, and glaciers.&lt;/p&gt;
+
+&lt;h2 id=&quot;ketchikan&quot;&gt;Ketchikan&lt;/h2&gt;
+
+&lt;p&gt;Our first stop: Ketchikan, “The Salmon Capital of the World.”&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/ketchican-salmon-capital.jpeg&quot; alt=&quot;Ketchikan welcome sign above the shops, with green mountains and blue sky behind it&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Creek Street: a former red-light district lined with colorful wooden buildings.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/ketchican-creek-street.jpeg&quot; alt=&quot;Colorful wooden buildings and boardwalks on stilts above the water at Creek Street&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;juneau&quot;&gt;Juneau&lt;/h2&gt;
+
+&lt;p&gt;At Mendenhall Glacier, ice, a waterfall, and summer greenery fit into a single view. Little purple flowers dot the foreground, while the glacier sits between bare rock and forested slopes across the lake.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/juneau-mendenhall-glacier.jpeg&quot; alt=&quot;Mendenhall Glacier across the lake, with a waterfall to the right and purple flowers in the foreground&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;That iconic whale tail, with snowy mountains in the background! Humpback whales return to Alaska in the summer to feed.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/juneau-whale-tale.jpeg&quot; alt=&quot;A whale&apos;s tail rising above calm water with snow-covered mountains in the background near Juneau&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;We were lucky enough to see three breaches in a row! The camera only caught one.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/juneau-whale-jump.jpeg&quot; alt=&quot;A whale breaching in a burst of spray near a forested shoreline in Juneau&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;skagway-and-the-yukon&quot;&gt;Skagway and the Yukon&lt;/h2&gt;
+
+&lt;p&gt;The next four photos were all taken in the Yukon :)&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/skagway.jpeg&quot; alt=&quot;Railway tracks curving beside a blue lake, evergreen forest, and distant snowy mountains&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/071A7849-425D-4681-9A11-BAEE39FF9562_1_105_c.jpeg&quot; alt=&quot;A mountain streaked with snow above a blue lake framed by green trees&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Carcross Desert: often called the world’s smallest desert!&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/yukon-carcross-desert.jpeg&quot; alt=&quot;Pale sand dunes and scattered evergreen trees at Carcross Desert beneath rugged mountains&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Emerald Lake: nature showing off its colors.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/yukon-emralds-lake.jpeg&quot; alt=&quot;Emerald Lake in the Yukon, with turquoise bands along the shore and forested hills beyond&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;college-fjord&quot;&gt;College Fjord&lt;/h2&gt;
+
+&lt;p&gt;Only half a mile from Harvard Glacier! The blue of the glacial ice was striking.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/harvard-glacier-right.jpeg&quot; alt=&quot;The broad blue-white face of Harvard Glacier above still water, backed by snowy mountains and low clouds&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/img/alaska/harvard-glacier.jpeg&quot; alt=&quot;A closer view of Harvard Glacier&apos;s jagged blue ice and dark bands beneath cloud-covered mountains&quot; style=&quot;width: 90%; height: auto;&quot; loading=&quot;lazy&quot; /&gt;&lt;/p&gt;
+</description>
+        <pubDate>Tue, 23 Jun 2026 00:00:00 -0700</pubDate>
+        <link>http://localhost:4000/2026/06/23/summer-alaska/</link>
+        <guid isPermaLink="true">http://localhost:4000/2026/06/23/summer-alaska/</guid>
+        
+        <category>Travel✈️</category>
+        
+        
+      </item>
     
       <item>
         <title>Envelope Function for Extended DRS</title>
@@ -941,96 +1224,6 @@ P
         <guid isPermaLink="true">http://localhost:4000/2025/09/06/AutoLyap/</guid>
         
         <category>Optimization</category>
-        
-        
-      </item>
-    
-      <item>
-        <title>Hangzhou, Yichang, and Xi&apos;an</title>
-        <description>&lt;h2 id=&quot;hangzhou&quot;&gt;Hangzhou&lt;/h2&gt;
-
-&lt;p&gt;On May 10, I took a one-day trip with my family to Hangzhou, where we celebrated a special Mother’s Day by visiting West Lake and Lingyin Temple.&lt;/p&gt;
-
-&lt;figure&gt;
-  &lt;div style=&quot;display: flex; justify-content: center; gap: 10px;&quot;&gt;
-    &lt;img src=&quot;/img/Hangzhou/1.jpeg&quot; alt=&quot;Subfigure 1&quot; style=&quot;max-width: 45%; height: auto;&quot; /&gt;
-    &lt;img src=&quot;/img/Hangzhou/2.jpeg&quot; alt=&quot;Subfigure 2&quot; style=&quot;max-width: 45%; height: auto;&quot; /&gt;
-  &lt;/div&gt;
-  &lt;figcaption style=&quot;text-align: center; margin-top: 8px;&quot;&gt;
-    West Lake at sunset.
-  &lt;/figcaption&gt;
-&lt;/figure&gt;
-
-&lt;h2 id=&quot;yichang&quot;&gt;Yichang&lt;/h2&gt;
-
-&lt;p&gt;In April, my friends and I went on a graduation trip to Yichang. Beyond the beautiful scenery, what touched me most was the hospitality of the local people. I hope I can share the same warmth with others I meet in the future. The following photos were taken by Chuwen.&lt;/p&gt;
-
-&lt;figure style=&quot;text-align: center;&quot;&gt;
-  &lt;img src=&quot;/img/Yichang/1.jpeg&quot; alt=&quot;test&quot; style=&quot;width: 90%; height: auto;&quot; /&gt;
-  &lt;figcaption style=&quot;text-align: center; margin-top: 8px;&quot;&gt;A tea garden in the rain.&lt;/figcaption&gt;
-&lt;/figure&gt;
-
-&lt;figure style=&quot;text-align: center;&quot;&gt;
-  &lt;img src=&quot;/img/Yichang/3.jpeg&quot; alt=&quot;test&quot; style=&quot;width: 90%; height: auto;&quot; /&gt;
-  &lt;figcaption style=&quot;text-align: center; margin-top: 8px;&quot;&gt;Qingjiang River 清江画廊&lt;/figcaption&gt;
-&lt;/figure&gt;
-
-&lt;h2 id=&quot;xian&quot;&gt;Xi’an&lt;/h2&gt;
-
-&lt;p&gt;During the graduation break, I traveled to Xi’an with my sisters. Among all the sights we visited, my favorite was the lively pedestrian street beneath the city wall—where I also picked up a beautiful fan!&lt;/p&gt;
-
-&lt;figure&gt;
-  &lt;div style=&quot;display: flex; justify-content: center; gap: 10px;&quot;&gt;
-    &lt;img src=&quot;/img/Xian/1.jpeg&quot; alt=&quot;Subfigure 1&quot; style=&quot;max-width: 45%; height: auto;&quot; /&gt;
-    &lt;img src=&quot;/img/Xian/2.jpeg&quot; alt=&quot;Subfigure 2&quot; style=&quot;max-width: 45%; height: auto;&quot; /&gt;
-  &lt;/div&gt;
-  &lt;figcaption style=&quot;text-align: center; margin-top: 8px;&quot;&gt;
-    书院门步行街里的店铺，和我的扇子
-  &lt;/figcaption&gt;
-&lt;/figure&gt;
-</description>
-        <pubDate>Fri, 01 Aug 2025 00:00:00 -0700</pubDate>
-        <link>http://localhost:4000/2025/08/01/HangZhou/</link>
-        <guid isPermaLink="true">http://localhost:4000/2025/08/01/HangZhou/</guid>
-        
-        <category>Travel✈️</category>
-        
-        
-      </item>
-    
-      <item>
-        <title>Reflections from My First Academic Talk</title>
-        <description>&lt;p&gt;I just gave my first academic talk at a conference at SJTU IIC yesterday. I presented an ongoing project, and I had hesitated for a long time about whether to give a talk on an “incomplete” work. It turns out much of my nervousness was unnecessary—I received a lot of helpful feedback from the audience. So I’m writing this post to summarize some lessons I’ve learned during this journey. Many of them echo the insights from &lt;em&gt;Paths to Research&lt;/em&gt; by Christopher Ryan and Runshan Fu (which I highly recommend!): &lt;a href=&quot;https://christopher-thomas-ryan.github.io/papers/Paths_to_Research.pdf&quot;&gt;Paths to Research (PDF)&lt;/a&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;be-confident&quot;&gt;Be confident&lt;/h2&gt;
-
-&lt;p&gt;In my first draft of the slides, I presented the results with a negative tone. I said things like “we use this &lt;em&gt;strong&lt;/em&gt; assumption” or “this technique &lt;em&gt;might&lt;/em&gt; be helpful.” I did this because I was afraid that some smart audience member would immediately identify the limitations and criticize my work, so I tried to preempt them by pointing out the weaknesses myself.&lt;/p&gt;
-
-&lt;p&gt;It was my collaborator who reminded me to be confident—especially when presenting to others. If your entire talk focuses on what &lt;em&gt;doesn’t&lt;/em&gt; work, the audience might wonder why they’re even there. Even if someone in the room is an expert, they haven’t spent 30+ hours a week thinking about your specific research question. You are the person who knows the most about your work, and that alone is reason enough to speak with confidence.&lt;/p&gt;
-
-&lt;h2 id=&quot;on-the-purpose-of-a-talk&quot;&gt;On the purpose of a talk&lt;/h2&gt;
-
-&lt;p&gt;Here’s my personal understanding of what a talk is for:&lt;/p&gt;
-
-&lt;ol&gt;
-  &lt;li&gt;It’s an advertisement for your work. You’re not there to explain every technical detail. Your goal is to highlight the most compelling parts—motivation and key results—and spark enough interest that the audience will look up your paper afterward.&lt;/li&gt;
-  &lt;li&gt;It’s a chance to collect feedback. In this sense, presenting an ongoing or incomplete project is actually &lt;em&gt;better&lt;/em&gt;. Since it’s not published yet, you can still revise it freely. I got many valuable suggestions this way—it’s honestly one of the most efficient forms of peer review, better than sending a draft to other researchers.&lt;/li&gt;
-  &lt;li&gt;It’s an opportunity to connect with people. Beyond the Q&amp;amp;A, audience members might approach you afterward to talk. One PhD student came up to me and said how happy she was that she finally understood an optimization talk—she works in Operations Management and usually gets lost. Her words reminded me of the importance of making my talk accessible. If someone gets lost early on, they may spend the rest of the talk feeling uncomfortable or even doubting themselves.&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;h2 id=&quot;prepare-for-questions&quot;&gt;Prepare for questions&lt;/h2&gt;
-
-&lt;p&gt;I didn’t prepare for the Q&amp;amp;A at all. I figured, “It’s the last talk of the conference—who’s going to ask questions?” Big mistake. I got so nervous that I didn’t fully understand the question and gave an off-topic answer. That moment cost me the chance to explain my work more clearly and in greater depth.&lt;/p&gt;
-
-&lt;p&gt;Luckily, I later found the questioners and had some great follow-up conversations. But I learned the hard way that anticipating possible questions—and rehearsing your answers—is absolutely worth the effort.&lt;/p&gt;
-
-&lt;p&gt;Finally, I’m deeply grateful to my collaborator for helping me rehearse, and to everyone in the audience for being there and offering feedback. Their encouragement gave me a big boost of confidence for my future research journey.&lt;/p&gt;
-</description>
-        <pubDate>Mon, 07 Jul 2025 00:00:00 -0700</pubDate>
-        <link>http://localhost:4000/2025/07/07/FirstTalk/</link>
-        <guid isPermaLink="true">http://localhost:4000/2025/07/07/FirstTalk/</guid>
-        
-        <category>Tips</category>
         
         
       </item>
